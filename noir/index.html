@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imane Salhi, SI 4 Architecture</title>
+<meta name="description" content="Portfolio d'Imane Salhi, étudiante en architecture à l'ENA d'Agadir."><meta name="theme-color" content="#07070c"><link rel="icon" href="../favicon.svg"><meta property="og:type" content="website"><meta property="og:title" content="Imane Salhi, SI 4 Architecture"><meta property="og:description" content="Approche le curseur du portrait."><meta property="og:url" content="https://imanesalhi-dev.github.io/noir/"><meta property="og:image" content="https://imanesalhi-dev.github.io/noir/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Syne;src:url(f/syne.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(f/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Press Start 2P";src:url(f/press.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url(f/sc.woff2) format("woff2");font-weight:700;font-display:swap}
+/* VOICE: fluid, luminous, confident; an architecture student's showreel, not a template
+   IDEA: light and colour moving through space, the way architects think about atmosphere
+   PICTURE: her portrait as a cloud of coloured particles that scatter around the cursor and reveal the photo
+   COLOUR and TYPE: night #07070c with drifting violet #8b5cf6, magenta #f472b6, teal #2dd4bf; Syne display + Manrope text
+   LAYOUT: hero, about, projects, know-how, play, path, trophies, toolkit, contact; soft glass, no rules or grids */
+:root{color-scheme:dark;--bg:#07070c;--ink:#f3f1f8;--mid:#b3aec2;--soft:#7b7690;--glass:rgba(255,255,255,.045);--edge:rgba(255,255,255,.09);--vi:#8b5cf6;--pk:#f472b6;--te:#2dd4bf;--grad:linear-gradient(110deg,#2dd4bf,#8b5cf6 50%,#f472b6)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+.blobs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blobs i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 26s ease-in-out infinite alternate}
+.blobs i:nth-child(1){background:var(--vi);left:-12vmax;top:-10vmax}
+.blobs i:nth-child(2){background:var(--pk);right:-14vmax;top:30vh;animation-duration:32s;animation-delay:-8s;opacity:.2}
+.blobs i:nth-child(3){background:var(--te);left:20vw;bottom:-22vmax;animation-duration:38s;animation-delay:-14s;opacity:.18}
+@keyframes drift{50%{transform:translate(8vw,6vh) scale(1.1)}100%{transform:translate(-6vw,10vh) scale(.95)}}
+.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:700}
+.sy{font-family:Syne,Manrope,sans-serif}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--te);outline-offset:3px}
+main,footer{position:relative;z-index:2}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+section{padding:clamp(80px,11vw,150px) 0}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font:600 14px Manrope,sans-serif;margin:0 0 14px}
+h2{font:800 clamp(42px,7vw,104px)/.95 Syne,sans-serif;margin:0 0 20px;letter-spacing:-.03em;text-wrap:balance}
+.lead{color:var(--mid);max-width:58ch;font-size:18px;margin:0 0 44px}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(10px);text-decoration:none;font:600 15px Manrope,sans-serif;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.pill:hover,.pill.on{border-color:rgba(139,92,246,.7);box-shadow:0 0 30px -8px var(--vi);transform:translateY(-2px)}
+.pill.on{background:rgba(139,92,246,.18)}
+.pill.cta{background:var(--grad);border:0;color:#0b0716}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:24px;backdrop-filter:blur(14px)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+/* cursor */
+#cur{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle,#efe7ff,#a78bfa 55%,rgba(167,139,250,0));box-shadow:0 0 26px 8px rgba(139,92,246,.45);pointer-events:none;z-index:99;transition:width .25s,height .25s,margin .25s,opacity .25s;mix-blend-mode:screen;display:none}
+#cur.hov{width:64px;height:64px;margin:-32px 0 0 -32px;opacity:.5}
+@media(pointer:fine){#cur{display:block}}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s}
+nav.sc{background:rgba(7,7,12,.6);backdrop-filter:blur(16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:76px}
+.logo{font:800 22px Syne,sans-serif;text-decoration:none;flex:none}
+.mail{margin:0 auto;color:var(--mid);font-size:14px;text-decoration:none}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font:600 14px Manrope,sans-serif;padding:10px 14px;border-radius:999px}
+.links a:hover{background:var(--glass)}
+.soc{position:fixed;left:max(2vw,14px);bottom:28px;z-index:40;display:flex;flex-direction:column;gap:12px}
+.soc a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(10px);text-decoration:none;font:700 13px Syne,sans-serif;transition:box-shadow .25s,transform .25s}
+.soc a:hover{box-shadow:0 0 24px -4px var(--pk);transform:translateY(-3px)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1fr minmax(320px,min(640px,46vw)) 1fr;align-items:center;gap:20px;padding:90px max(5vw,18px) 70px}
+.hero::after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:120px;background:radial-gradient(60% 100% at 50% 100%,rgba(139,92,246,.55),transparent 70%);filter:blur(30px);pointer-events:none}
+.hello{font:600 clamp(18px,1.7vw,22px) Manrope,sans-serif;margin:0}
+.name{font:800 clamp(40px,5vw,76px)/.92 Syne,sans-serif;margin:8px 0 18px;letter-spacing:-.03em}
+.hero .sub{color:var(--mid);max-width:30ch;margin:0 0 26px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.pwrap{position:relative;aspect-ratio:1;touch-action:pan-y}
+.pwrap::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.35),rgba(45,212,191,.12) 45%,transparent 70%);filter:blur(40px)}
+#pt{position:absolute;inset:0;width:100%;height:100%}
+.role{justify-self:stretch;padding-left:clamp(0px,2vw,30px)}
+.role .k{font:600 clamp(18px,1.7vw,22px) Manrope,sans-serif;margin:0;color:var(--mid)}
+.word{position:relative;height:1.1em;font:800 clamp(30px,3.2vw,50px)/1.1 Syne,sans-serif;margin:6px 0 18px;white-space:nowrap}
+.word span{position:absolute;left:0;top:0;transition:transform .6s,opacity .6s}
+.word .old{transform:translateY(-60%);opacity:0;color:transparent;-webkit-text-stroke:1px var(--vi)}
+.si3{display:flex;gap:8px;flex-wrap:wrap}
+.si3 span{font-size:13px;color:var(--mid);padding:6px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--edge)}
+.si3 b{color:var(--ink)}
+.tip{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-size:13px;color:var(--soft);text-align:center;z-index:2}
+.tip i{display:block;width:2px;height:34px;margin:10px auto 0;border-radius:2px;background:linear-gradient(var(--te),transparent);animation:dr 1.8s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.photo{position:relative;border-radius:32px;overflow:hidden;box-shadow:0 40px 100px -40px rgba(139,92,246,.7)}
+.photo img{display:block;width:100%;height:auto}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,7,12,.75))}
+.chip{position:absolute;z-index:1;padding:8px 14px;border-radius:999px;background:rgba(10,8,20,.55);backdrop-filter:blur(10px);border:1px solid var(--edge);font:600 13px Manrope,sans-serif;white-space:nowrap;animation:float 6s ease-in-out infinite}
+.chip:nth-of-type(2){animation-delay:-2s}.chip:nth-of-type(3){animation-delay:-4s}
+.chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--c);box-shadow:0 0 12px var(--c)}
+@keyframes float{50%{transform:translateY(-8px)}}
+.bio{font:700 clamp(23px,2.5vw,34px)/1.3 Syne,sans-serif;margin:0 0 36px;letter-spacing:-.01em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 30px}
+.facts div{padding:18px 16px;border-radius:20px;background:var(--glass);border:1px solid var(--edge)}
+.facts b{display:block;font:800 clamp(30px,3vw,44px)/1 Syne,sans-serif}
+.facts span{font-size:13px;color:var(--mid)}
+.si{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.si .glass{padding:22px;transition:transform .35s,box-shadow .35s}
+.si .glass:hover{transform:translateY(-6px);box-shadow:0 24px 60px -30px var(--vi)}
+.glyph{display:block;font-size:44px;line-height:1.1;margin-bottom:10px}
+.si h3{font:700 16px Syne,sans-serif;margin:0 0 6px}
+.si p{margin:0;font-size:14px;color:var(--mid)}
+/* projects */
+.ph{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;perspective:1200px}
+.pc{position:relative;text-align:left;padding:0;border:1px solid var(--edge);border-radius:28px;overflow:hidden;background:rgba(255,255,255,.035);display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .4s,border-color .4s;--mx:50%;--my:50%}
+.pc::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(400px circle at var(--mx) var(--my),rgba(139,92,246,.22),transparent 40%);opacity:0;transition:opacity .3s}
+.pc:hover::before{opacity:1}
+.pc:hover{box-shadow:0 30px 80px -30px rgba(139,92,246,.7);border-color:rgba(139,92,246,.45)}
+.pc .im{position:relative;aspect-ratio:16/11;overflow:hidden;margin:10px 10px 0;border-radius:20px}
+.pc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pc:hover img{transform:scale(1.07)}
+.pc .aw{position:absolute;left:12px;top:12px;z-index:1;padding:6px 12px;border-radius:999px;font:700 12px Manrope,sans-serif;color:#0b0716;background:var(--grad)}
+.pc .t{padding:18px 22px 22px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pc .num{font:700 13px Manrope,sans-serif;color:var(--soft)}
+.pc h3{font:800 23px/1.15 Syne,sans-serif;margin:4px 0 0}
+.pc p{margin:0;color:var(--mid);font-size:14px}
+.pc .meta{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.pc .meta b{color:var(--ink);font-weight:600}
+.pc[hidden]{display:none}
+.quote{margin:70px auto 0;font:700 clamp(20px,2.3vw,30px)/1.4 Syne,sans-serif;max-width:900px;text-align:center}
+/* know-how */
+.kh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kc{padding:28px 24px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.kc:hover{transform:translateY(-8px);box-shadow:0 30px 70px -34px var(--c)}
+.kc .orb{width:58px;height:58px;border-radius:50%;margin-bottom:22px;background:radial-gradient(circle at 30% 30%,#fff,var(--c) 45%,rgba(0,0,0,.3));box-shadow:0 0 34px -2px var(--c)}
+.kc h3{font:800 21px Syne,sans-serif;margin:0 0 4px}
+.kc small{display:block;color:var(--soft);font-size:13px;margin-bottom:12px}
+.kc p{margin:0;color:var(--mid);font-size:15px}
+/* play */
+.gframe{padding:12px;border-radius:30px}
+.game{position:relative;height:clamp(280px,46vh,440px);border-radius:22px;overflow:hidden;background:#0b1018;touch-action:manipulation;cursor:pointer}
+.game canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.controls .hint{margin-left:auto;color:var(--soft);font-size:14px}
+/* path */
+.tabs{display:flex;gap:8px;margin-bottom:28px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.pi{padding:20px 22px;display:flex;gap:16px;align-items:flex-start;transition:transform .3s,border-color .3s}
+.pi:hover{transform:translateY(-4px);border-color:rgba(45,212,191,.4)}
+.pi .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:7px;background:var(--grad);box-shadow:0 0 14px var(--vi)}
+.pi time{font:600 12px Manrope,sans-serif;color:var(--te)}
+.pi h4{margin:2px 0 4px;font:700 18px Syne,sans-serif}
+.pi p{margin:0;color:var(--mid);font-size:14px}
+.pi .tg{display:inline-block;margin-top:8px;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);color:var(--mid)}
+/* trophies */
+.tro{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.tc{padding:26px 24px;position:relative;overflow:hidden}
+.tc .star{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;background:var(--glass);border:1px solid var(--edge);font-size:20px;color:var(--mid)}
+.tc h4{margin:0 0 6px;font:800 20px/1.2 Syne,sans-serif}
+.tc p{margin:0 0 14px;color:var(--mid);font-size:14px}
+.tc .st{font:600 12px Manrope,sans-serif;padding:4px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);color:var(--mid)}
+.tc.win{border:1px solid transparent;background:linear-gradient(160deg,rgba(28,20,44,.95),rgba(12,10,20,.95)) padding-box,var(--grad) border-box}
+.tc.win .star{background:var(--grad);color:#0b0716;border:0;box-shadow:0 0 30px -4px var(--pk)}
+.tc.win .st{background:var(--grad);color:#0b0716;border:0}
+/* toolkit */
+.tk{position:relative;height:clamp(440px,66vh,640px)}
+.tk .ghost{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(64px,15vw,220px)/1 Syne,sans-serif;color:rgba(255,255,255,.05);pointer-events:none;letter-spacing:-.04em}
+#balls{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* contact */
+.end{text-align:center}
+.endh{font:800 clamp(48px,9vw,140px)/.9 Syne,sans-serif;margin:0 0 26px;letter-spacing:-.04em}
+.end .lead{margin:0 auto 40px}
+.cta2{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:50px}
+.cta2 .pill b{font-weight:700}
+.bar{max-width:560px;height:10px;margin:0 auto;border-radius:999px;background:var(--glass);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--grad);box-shadow:0 0 20px var(--vi);animation:ld 6s ease-in-out infinite}
+@keyframes ld{to{width:100%}}
+.loading{font:10px "Press Start 2P",monospace;margin-top:18px;color:var(--mid)}
+.blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:30px 18px 46px}
+/* dialog */
+dialog{max-height:94vh;overflow:auto;border:1px solid var(--edge);border-radius:28px;padding:0;max-width:min(1100px,96vw);width:100%;background:#0e0c18;color:var(--ink);box-shadow:0 0 140px -40px rgba(139,92,246,.7)}
+dialog::backdrop{background:rgba(4,3,10,.75);backdrop-filter:blur(8px)}
+.view{position:relative;background:#05040a;aspect-ratio:16/9}
+.view img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:rgba(10,8,20,.6);backdrop-filter:blur(8px);font-size:14px}
+.arr:hover{border-color:var(--vi)}.arr.l{left:14px}.arr.r{right:14px}
+.cap{display:flex;justify-content:space-between;gap:12px;padding:14px 26px;font-size:14px;color:var(--mid);flex-wrap:wrap}
+.filt{display:flex;gap:8px;flex-wrap:wrap;padding:4px 26px 0}
+.filt button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);font:600 13px Manrope,sans-serif}
+.filt button.on{background:var(--grad);border:0;color:#0b0716}
+.thumbs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 26px}
+.thumbs button{flex:none;width:128px;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:none;scroll-snap-align:start;opacity:.55;transition:opacity .2s}
+.thumbs button.on{border-color:var(--vi);opacity:1}
+.thumbs img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.dl{padding:8px 26px 22px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:30px}
+.dl .lvx{font:600 13px Manrope,sans-serif;color:var(--te)}
+.dl h3{font:800 clamp(26px,3.2vw,38px)/1.05 Syne,sans-serif;margin:8px 0 6px}
+.dl .fr{color:var(--mid);margin:0 0 14px}
+.dl .tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.tag{font:600 12px Manrope,sans-serif;border:1px solid var(--edge);border-radius:999px;padding:4px 12px;color:var(--mid);background:var(--glass)}
+.tag.inv{border:0;color:#0b0716;background:var(--grad)}
+.dl ul{margin:0;padding:0;list-style:none}
+.dl li{padding:10px 0 10px 24px;position:relative;font-size:15px}
+.dl li::before{content:"";position:absolute;left:2px;top:18px;width:9px;height:9px;border-radius:50%;background:var(--grad);box-shadow:0 0 10px var(--vi)}
+.dnav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:0 26px 26px}
+.zoom{position:fixed;inset:0;background:#05040a;overflow:auto;z-index:5}
+.zoom img{display:block;width:max(100%,1800px);max-width:none;margin:0 auto}
+.zoom .pill{position:fixed;top:16px;right:16px}
+@media(max-width:980px){
+ .hero{grid-template-columns:1fr;padding-top:100px;gap:16px}.role{padding-left:0}.tip{display:none}
+ .about,.dl{grid-template-columns:1fr}.kh{grid-template-columns:repeat(2,minmax(0,1fr))}.mail{display:none}
+ .soc{flex-direction:row;left:auto;right:14px;bottom:14px}
+}
+@media(max-width:600px){.si,.kh{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.controls .hint{margin-left:0}.thumbs button{width:92px}.zoom img{width:1400px}.links a{padding:10px 8px;font-size:13px}.chip{font-size:11px;padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.blobs i,.chip,.bar i,.blink,.tip i{animation:none}.bar i{width:70%}#cur{display:none}}
+html{overflow-x:clip}.tk .ghost{overflow:hidden;font-size:clamp(48px,11.5vw,170px)}
+.word{font-size:clamp(17px,1.62vw,30px);background:none}.word span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}.word .old{background:none;-webkit-text-stroke:0;color:rgba(139,92,246,.35)}
+@media(max-width:980px){.word{font-size:clamp(24px,7vw,48px)}}
+@media(max-width:600px){.game{height:320px}.soc a{width:42px;height:42px}}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="cur"></div>
+<nav id="nav"><div class="wrap"><a class="logo" href="#top">SI<span class="gt">4</span></a>
+ <div class="links"><a href="#about">À propos</a><a href="#projets">Projets</a><a href="#jeu">Jouer</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div></div></nav>
+<div class="soc"><a href="https://instagram.com/salhi_imane4" target="_blank" rel="noopener" aria-label="Instagram">IG</a><a href="https://www.linkedin.com/in/imane-salhia8927a1a9" target="_blank" rel="noopener" aria-label="LinkedIn">in</a></div>
+
+<main>
+<header class="hero" id="top">
+ <div class="rv in"><p class="hello gt">Salam ! Je suis</p><h1 class="name">IMANE<br>SALHI</h1>
+  <p class="sub">Étudiante en 6ᵉ année à l'École Nationale d'Architecture d'Agadir, fondatrice de SI 4 Architecture.</p>
+  <div class="ctas"><a class="pill cta" href="#projets">Voir les projets</a><a class="pill" href="#contact">Me contacter</a></div></div>
+ <div class="pwrap" id="pwrap"><canvas id="pt" role="img" aria-label="Portrait d'Imane Salhi en nuage de particules colorées ; elles s'écartent sous le curseur et révèlent la photo."></canvas></div>
+ <div class="role rv in"><p class="k">Future</p><div class="word gt" id="word" aria-live="polite"><span>ARCHITECTE</span></div>
+  <div class="si3"><span><b class="zh">四</b> quatre</span><span><b>S.I.</b> Salhi Imane</span><span><b>Sí</b> oui</span></div></div>
+ <div class="tip">Approche le curseur du portrait<i></i></div>
+</header>
+
+<section id="about"><div class="wrap about">
+ <div class="photo rv"><img src="img/terrain.jpg" alt="Imane Salhi assise sur des marches devant une coque géodésique vitrée" loading="lazy">
+  <span class="chip" style="left:8%;top:6%;--c:var(--te)"><i></i>Porte-à-faux</span><span class="chip" style="right:6%;top:40%;--c:var(--pk)"><i></i>Coque géodésique</span><span class="chip" style="left:6%;bottom:9%;--c:var(--vi)"><i></i>Sur le terrain</span></div>
+ <div>
+  <p class="eyebrow gt">À propos</p>
+  <p class="bio rv">Passionnée d'architecture, à l'aise en <span class="gt">dessin</span>, en <span class="gt">modélisation</span> et en <span class="gt">présentation visuelle</span>. J'aime travailler en équipe et mettre ma créativité au service des espaces que nous habitons.</p>
+  <div class="facts rv"><div><b class="gt">8</b><span>projets</span></div><div><b class="gt">8</b><span>stages</span></div><div><b class="gt">6</b><span>concours</span></div><div><b class="gt">4</b><span>langues</span></div></div>
+  <div class="si">
+   <div class="glass rv"><span class="glyph zh gt">四</span><h3>Sì · quatre</h3><p>Le 4 en chinois. Encore un 4 ! (et j'apprends le chinois, HSK 1).</p></div>
+   <div class="glass rv"><span class="glyph sy gt" style="font-weight:800">S.I.</span><h3>Salhi Imane</h3><p>Mon nom, mes initiales, mon identité.</p></div>
+   <div class="glass rv"><span class="glyph sy gt" style="font-weight:800">Sí</span><h3>Oui</h3><p>Un oui aux idées, aux possibles et aux espaces qui n'existent pas encore.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="projets"><div class="wrap">
+ <p class="eyebrow gt">Portfolio 2022–2027</p>
+ <div class="ph"><h2>Mes <span class="gt">projets</span></h2>
+  <div class="filters" id="pf"><button class="pill on" data-f="a">Tous</button><button class="pill" data-f="0">2026–2027</button><button class="pill" data-f="1">Individuels</button><button class="pill" data-f="2">En groupe</button></div></div>
+ <div class="grid" id="grid"></div>
+ <p class="quote rv">« Transformer les contraintes en opportunités et donner <span class="gt">sens aux espaces</span> que nous habitons. »</p>
+</div></section>
+
+<section id="savoir"><div class="wrap">
+ <p class="eyebrow gt">Savoir-faire</p><h2>Ce que <span class="gt">je fais</span></h2>
+ <div class="kh" id="kh"></div>
+</div></section>
+
+<section id="jeu"><div class="wrap">
+ <p class="eyebrow gt">Le run SI4</p><h2>À toi de <span class="gt">jouer</span></h2>
+ <p class="lead">Le dino traverse mes années d'école : chaque obstacle est un projet. Clique sur un bâtiment pour l'ouvrir.</p>
+ <div class="glass gframe"><div class="game" id="game"><canvas id="cv" role="img" aria-label="Jeu du dino : il saute par-dessus les projets. Espace ou toucher pour sauter."></canvas></div></div>
+ <div class="controls"><button class="pill" id="bJump">▲ Sauter</button><button class="pill on" id="bAuto" aria-pressed="true">Pilote auto : on</button><button class="pill" id="bPause">❚❚ Pause</button><span class="hint">Espace, ↑ ou toucher pour sauter</span></div>
+</div></section>
+
+<section id="parcours"><div class="wrap">
+ <p class="eyebrow gt">Formation & expériences</p><h2>Mon <span class="gt">parcours</span></h2>
+ <div class="tabs" id="tabs"><button class="pill on" data-t="f">Formation</button><button class="pill" data-t="s">Stages</button></div>
+ <div class="plist" id="plist"></div>
+</div></section>
+
+<section id="trophees"><div class="wrap">
+ <p class="eyebrow gt">Compétitions</p><h2>Tro<span class="gt">phées</span></h2>
+ <div class="tro" id="tro"></div>
+</div></section>
+
+<section id="outils"><div class="wrap">
+ <p class="eyebrow gt">Logiciels, savoir-faire, langues</p><h2>Ma boîte <span class="gt">à outils</span></h2>
+ <p class="lead">Attrape une bulle et lance-la.</p>
+ <div class="tk"><div class="ghost">TOOLKIT</div><canvas id="balls" aria-hidden="true"></canvas><ul class="sr" id="tkList"></ul></div>
+</div></section>
+
+<section id="contact" class="end"><div class="wrap">
+ <h2 class="endh">Next level<br><span class="gt">loading<span class="blink">_</span></span></h2>
+ <p class="lead">Ouverte aux stages, collaborations et opportunités d'apprentissage. Le prochain niveau se construit peut-être avec toi.</p>
+ <div class="cta2">
+  <button class="pill" data-copy="Imane.Salhi@enaagadir.ac.ma"><b class="gt">@</b><span>Imane.Salhi@enaagadir.ac.ma</span></button>
+  <a class="pill" href="https://instagram.com/salhi_imane4" target="_blank" rel="noopener"><b class="gt">IG</b>@salhi_imane4</a>
+  <a class="pill" href="https://www.linkedin.com/in/imane-salhia8927a1a9" target="_blank" rel="noopener"><b class="gt">in</b>LinkedIn</a>
+ </div>
+ <div class="bar"><i></i></div><div class="loading">STAY TUNED FOR THE NEXT PROJECT.</div>
+</div></section>
+</main>
+<footer>SI 4 Architecture · <span class="zh">四</span> · S.I. · Sí · Imane Salhi, Agadir 2026 · clique sur une adresse pour la copier</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+ <div class="view"><img id="dImg" alt=""><button class="arr l" id="iPrev" aria-label="Image précédente">◀</button><button class="arr r" id="iNext" aria-label="Image suivante">▶</button></div>
+ <div class="cap"><span id="dCap"></span><span id="dCount" style="white-space:nowrap"></span></div>
+ <div class="filt" id="dFilt"></div>
+ <div class="thumbs" id="dThumbs"></div>
+ <div class="dl"><div><div class="lvx" id="dLvl"></div><h3 id="dTitle"></h3><p class="fr" id="dFr"></p><p id="dDesc"></p></div>
+  <div><div class="tags" id="dTags"></div><ul id="dPts"></ul></div></div>
+ <div class="dnav"><button class="pill" id="dPrev">◀ Projet préc.</button><button class="pill" id="dClose">✕ Fermer</button><button class="pill" id="dNext">Projet suiv. ▶</button></div>
+ <div class="zoom" id="zoom" hidden><img id="zImg" alt=""><button class="pill" id="zX">✕ Fermer le zoom</button></div>
+</dialog>
+
+<script>
+{
+const STRIP=["WOMEN'S COMMUNITY CENTER","HOLIDAY RESORT","YOUTH SHELTER","LIBRARY","COLLECTIVE HOUSING"],LINK=[3,0,4,2,1];
+const CAT={'3d':'Rendus 3D',plan:'Plans & coupes',sch:'Schémas & concept',pres:'Présentation',maq:'Maquette'};
+const PJ=[
+ {id:'estivage',ch:0,n:"Centre d'Estivage",sub:"Fondation Mohammedia des Œuvres Sociales · Laayoune",type:"Projet d'architecture",ctx:'2026–2027',
+  d:"À Laayoune, entre aridité climatique sévère et quartier administratif, le projet fait le choix d'une architecture de l'intériorité. Une enveloppe massive et sobre protège du soleil et des vents de sable, et respecte la rigueur du quartier ; à l'intérieur, patios, ombre et eau composent une oasis de fraîcheur et de calme pour les usagers.",
+  pts:["Architecture de l'intériorité : un dedans protégé face au dehors","Enveloppe massive : bouclier thermique contre le soleil et le sable","Façade sobre, à l'échelle du quartier administratif","Patios, salle polyvalente et bassin intérieur"],g:[['img/car/estivage/1.jpg','3d','Le centre au coucher du soleil'],['img/car/estivage/7.jpg','3d','Façade principale'],['img/car/estivage/10.jpg','3d','Entrée et calligraphie'],['img/car/estivage/11.jpg','3d','Patio et parcours ombragés'],['img/car/estivage/12.jpg','3d','Cour intérieure'],['img/car/estivage/13.jpg','3d','Salle polyvalente'],['img/car/estivage/14.jpg','3d','Bassin intérieur'],['img/car/estivage/15.jpg','3d','Espaces extérieurs'],['img/car/estivage/3.jpg','plan','Planche · présentation'],['img/car/estivage/4.jpg','plan','Planche · concept et axonométrie'],['img/car/estivage/5.jpg','plan','Planche · plan de masse, plans et coupes'],['img/car/estivage/8.jpg','sch','Site : 3 900 m²'],['img/car/estivage/9.jpg','sch','Volumétrie et espaces plantés'],['img/car/estivage/2.jpg','pres','Identité · Centre de proximité']]},
+ {id:'logements',ch:0,n:'Ensemble de logements',sub:'Hay Mohammadi, Agadir · R+10',type:"Projet d'architecture",ctx:'2026–2027',
+  d:"Un ensemble d'habitat collectif contemporain qui dépasse sa fonction de logement pour devenir un lieu de vie, de rencontre et de cohésion sociale. Il concilie densité urbaine, qualité de vie et présence de la nature par une approche ouverte, fragmentée et centrée sur l'humain, ancrée dans l'identité de Hay Mohammadi.",
+  pts:["Quatre plots R+10 sur un parcours en paliers","Socle mixte : commerces et bureaux autour de patios","Mixité sociale et intergénérationnelle","Gradation des espaces : public, semi-public, privé","Terrasses végétalisées, lien bioclimatique avec la coulée verte"],g:[['img/car/logements/1.jpg','3d','Les quatre plots de nuit'],['img/car/logements/7.jpg','3d','Vue d’ensemble'],['img/car/logements/8.jpg','3d','Insertion dans le quartier'],['img/car/logements/14.jpg','3d','Placette et coulée verte'],['img/car/logements/15.jpg','3d','Terrasses végétalisées'],['img/car/logements/16.jpg','3d','Cœur d’îlot'],['img/car/logements/2.jpg','plan','Planche · concept et implantation'],['img/car/logements/3.jpg','plan','Planche · espaces extérieurs communs'],['img/car/logements/4.jpg','plan','Planche · coupes'],['img/car/logements/5.jpg','plan','Planche · façades'],['img/car/logements/9.jpg','sch','Le site et la coulée verte'],['img/car/logements/10.jpg','plan','Plan de masse'],['img/car/logements/11.jpg','sch','Genèse : plateformes, socle, émergence'],['img/car/logements/12.jpg','sch','Mixité sociale'],['img/car/logements/13.jpg','sch','Gradation des espaces extérieurs']]},
+ {id:'lis',ch:0,n:'Librairie LIS',sub:'Campus universitaire de Dakhla, Agadir',type:"Projet d'architecture",ctx:'2026–2027',
+  d:"Les nouvelles générations n'apprennent plus uniquement assises derrière une table : elles lisent, écoutent, échangent, travaillent sur écran ou s'installent dans des espaces informels. LIS reconnaît cette diversité et propose des environnements adaptés à chaque façon d'étudier, de se concentrer et d'interagir.",
+  pts:["Un livre n'impose pas une seule façon de lire","Capsules de lecture : une posture, un espace","Géométrie orientée vers les pôles du campus","Identité visuelle : LIS, entre « Lis » et « Lit »"],g:[['img/car/lis/1.jpg','3d','LIS : là où la lecture prend forme'],['img/car/lis/7.jpg','3d','La librairie sur le campus'],['img/car/lis/8.jpg','3d','Façade et terrasses'],['img/car/lis/14.jpg','3d','Capsules de lecture'],['img/car/lis/15.jpg','3d','Ambiances intérieures'],['img/car/lis/3.jpg','plan','Planche · concept et démarche'],['img/car/lis/4.jpg','plan','Planche · plans et coupes'],['img/car/lis/5.jpg','plan','Planche · capsules et ambiances'],['img/car/lis/9.jpg','sch','Un livre n’impose pas une seule façon de lire'],['img/car/lis/10.jpg','sch','Démarche conceptuelle'],['img/car/lis/11.jpg','sch','Volumétrie'],['img/car/lis/12.jpg','sch','Les capsules de lecture'],['img/car/lis/13.jpg','pres','Identité visuelle LIS']]},
+ {id:'foyer',ch:1,n:'Foyer Féminin',sub:'Adrar, Agadir',type:'Projet individuel',ctx:'ENA Agadir',
+  d:"Un foyer féminin est un espace communautaire dédié à l'encadrement, à la formation et à l'épanouissement des femmes. Situé à Adrar, ce centre offre des programmes d'alphabétisation, d'apprentissage artisanal et de formation professionnelle pour renforcer l'autonomie des femmes et favoriser leur intégration socio-économique. Le concept est d'intégrer le foyer dans son environnement en valorisant les atouts naturels et culturels du site : chaque façade est orientée pour optimiser les vues, tout en créant des espaces conviviaux et fonctionnels.",
+  pts:["Alphabétisation, apprentissage artisanal, formation professionnelle","Façades orientées pour optimiser les vues"],
+  g:[[4,'3d','Vue d’ensemble du foyer'],[6,'plan','Volumétrie, façades et coupes au 1:100, vues'],[5,'sch','Parti architectural, processus et organigramme'],['img/car/foyer/1.jpg','3d','Carrousel · couverture'],['img/car/foyer/6.jpg','3d','Vue extérieure'],['img/car/foyer/11.jpg','3d','Ambiance extérieure'],['img/car/foyer/12.jpg','3d','Entrée du foyer'],['img/car/foyer/13.jpg','3d','Terrasse et parcours'],['img/car/foyer/2.jpg','plan','Planche · parti et analyse du site'],['img/car/foyer/3.jpg','plan','Planche · plan de masse et volumétrie'],['img/car/foyer/4.jpg','plan','Planche · plan RDC, façades et coupes'],['img/car/foyer/7.jpg','sch','Site analysis'],['img/car/foyer/8.jpg','sch','Diagram process'],['img/car/foyer/9.jpg','sch','Spatial organization diagram'],['img/car/foyer/10.jpg','plan','Massing diagram, façades, sections']]},
+ {id:'salam',ch:1,n:'Dar Salam',sub:'Reconversion du Cinéma Salam',type:'Projet individuel',ctx:'ENA Agadir',
+  d:"Un centre d'accueil pour enfants de la rue : le Cinéma Salam devient Dar Salam, en renforçant sa fonction protectrice. Le projet préserve le volume initial et intègre des ouvertures selon les besoins, grâce à une architecture parasite qui se pose sur les voûtes existantes. « Là où le film s'arrête, la vie recommence… »",
+  pts:["Hébergement ponctuel","Soutien psychologique et scolaire","Ateliers créatifs et artistiques"],
+  g:[[11,'3d','La coque parasite sur les voûtes du cinéma'],[13,'3d','Volumétrie, types de vitrage et insertion dans la rue'],[12,'sch','Préserver le volume, intégrer les ouvertures : l’architecture parasite'],['img/car/salam/1.jpg','3d','Carrousel · Du Cinéma Salam à Dar Salam'],['img/car/salam/6.jpg','3d','Centre d’accueil, vue de la rue'],['img/car/salam/7.jpg','3d','Plan de masse et texte du projet'],['img/car/salam/11.jpg','3d','Ambiance extérieure : avant / après'],['img/car/salam/12.jpg','3d','La structure parasite sur la coque'],['img/car/salam/13.jpg','3d','Le passage sur la coque'],['img/car/salam/2.jpg','plan','Planche · reconversion'],['img/car/salam/3.jpg','plan','Planche · plans, coupes, façades'],['img/car/salam/4.jpg','plan','Planche · volumétrie et détails'],['img/car/salam/8.jpg','sch','Quand l’usage transforme l’espace'],['img/car/salam/9.jpg','sch','Volumétrie : composantes du parasite'],['img/car/salam/10.jpg','sch','Volumétrie : vitrages et structure']]},
+ {id:'port',ch:1,n:"Entrée du Port d'Agadir",sub:"Portail d'entrée de l'ANP",type:'Travail individuel',ctx:'Consultation architecturale · stage',
+  d:"Le concept du portail d'entrée du port d'Agadir s'inspire de la forme élégante et majestueuse de la queue de la baleine, symbole de la puissance marine et de la profondeur de l'Atlantique qui borde la ville. Ce geste évoque le mouvement fluide de l'eau et la relation ancestrale entre Agadir et la mer. Par sa silhouette ouverte vers le ciel, la structure crée une sensation d'accueil et de passage, tout en affirmant une identité forte liée à l'univers marin et à la vocation océanique du territoire.",
+  pts:["Concept : la queue de la baleine","Une silhouette ouverte vers le ciel, entre accueil et passage","Hauteurs de 6 à 14 m"],
+  g:[[8,'3d','Le portail de nuit'],[10,'plan','Plan, façade et élévation du portail'],[9,'sch','Concept et vues du portail']]},
+ {id:'ecole',ch:2,n:'Unité scolaire Sidi Abderrahmane',sub:'École communautaire en milieu rural',type:'Projet en groupe',ctx:'Consultation architecturale',
+  d:"Un établissement scolaire en milieu rural qui allie fonctionnalité, intégration paysagère et valorisation de l'identité locale. L'implantation s'ouvre sur les montagnes grâce à une percée visuelle structurante, qui guide l'organisation des espaces et des circulations. Les espaces pédagogiques et récréatifs profitent de ce lien avec le site, avec des matériaux durables adaptés au climat.",
+  pts:["Percée visuelle vers les montagnes","Espaces de vie favorisant l'échange entre enfants","Rampes de 8 à 10 %, accès pour la protection civile","Matériaux durables adaptés au climat"],
+  g:[[24,'3d','Perspectives d’ambiance : vue générale et entrée'],[22,'plan','Démarche conceptuelle et plan de situation'],[23,'sch','Plein et vide, programme, espaces verts, accessibilité, minéral, fresque']]},
+ {id:'galeries',ch:2,n:'Galeries Hay Hassani',sub:"Réhabilitation d'un espace commerçant",type:'Projet en groupe',ctx:'ENA Agadir',
+  d:"La réhabilitation des galeries du quartier Hay Hassani, pour redynamiser cet espace commerçant et améliorer son image urbaine. L'intervention met en valeur les accès, restaure les arcades et les façades des boutiques et uniformise les devantures pour créer une identité visuelle cohérente.",
+  pts:["Démarche : mémoire, matière, identité","Restauration des arcades et façades","Réorganisation des activités, patio et espace culturel"],
+  g:[[27,'3d','Perspectives : entrée principale, galeries, patio'],[26,'plan','Démarche, interventions et plan de masse']]}];
+const OB=[{x0:333,x1:455,h:95,p:-1},{x0:712,x1:993,h:56,p:0},{x0:1189,x1:1355,h:59,p:1},{x0:1543,x1:1719,h:57,p:2},{x0:1920,x1:2140,h:78,p:3},{x0:2334,x1:2672,h:117,p:4}];
+const SAVES=[
+ ["Janv. 2022","Cabinet Hachim Yasser","Stage d'observation d'un mois."],
+ ["Août 2022","Bureau d'études SudInfra","Stage chantier : logements collectifs, station de départ de téléphérique."],
+ ["Juil. 2023","Entreprise AgadirBay","Stage chantier sur Agadir City Center : mall, hôtel 5 étoiles, centre et palais des congrès."],
+ ["Janv. 2024","Cabinet Lahnin Khalid","Stage en cabinet d'architecture."],
+ ["Juil. 2024","Cabinet Benchafai Abdalhadi","Stage en cabinet d'architecture."],
+ ["Oct. 2024 – Oct. 2025","Cabinet DarHijaz","Stage en cabinet d'architecture, à temps partiel."],
+ ["Janv. 2025","Cabinet Kharim Ahmed","Stage en cabinet d'architecture."],
+ ["Août 2025","Direction régionale de l'Habitat et de la Politique de la Ville","Stage d'administration."]];
+const FORM=[
+ ["2026–2027","École Nationale d'Architecture d'Agadir","6ᵉ année en cours.","En cours",1],
+ ["Summer school","Zhejiang University, Hangzhou","Summer school en Chine. Encore un clin d'œil au 四.","Chine"],
+ ["Mars 2024","Workshop Salima Naji","Collaboration entre l'ENA Agadir et l'ENSA Toulouse.","Workshop"],
+ ["Certificat","Interop'BIM Tour","Certificat de participation.","BIM"],
+ ["2021–2022","Baccalauréat Sciences Math A","Option française. Le point de départ.","Spawn"]];
+const TRO=[
+ ["Entrée du Port d'Agadir","Consultation architecturale (stage) · portail de l'ANP","Consultation"],
+ ["Trophée de l'Efficacité Hydrique","Villas Eco La, Taghazout · compétition du ministère MATNUHPV","Compétition"],
+ ["InspireLi Awards","9th Annual · Chaos Prize · ARCHICAD Prize","Finaliste",1],
+ ["KAIRA LOORO","Maternity School","Compétition"],
+ ["Archstorming","School for Palestine","Compétition"],
+ ["WASA","World Architecture Student Award","En cours"]];
+const SW=["AutoCAD","ArchiCAD","Revit","Rhino"],SK=["Dessin","Modélisation","Présentation visuelle","Travail en équipe","Multi-projets"];
+const LG=[["Arabe classique","Langue maternelle"],["Français","Excellent niveau"],["Anglais","Excellent niveau"],["Chinois","HSK 1 · 四 !"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+const KH=[["Conception","Du parti au projet","#2dd4bf","Analyse du site, programme et parti architectural : chaque projet part d'une idée forte, comme la queue de baleine du port ou l'architecture parasite de Dar Salam."],
+ ["Modélisation & BIM","AutoCAD · ArchiCAD · Revit · Rhino","#8b5cf6","Plans, coupes, façades et volumétries, de l'esquisse à la maquette numérique. Certificat Interop'BIM Tour."],
+ ["Présentation","Rendus, planches, schémas","#f472b6","Des planches lisibles et des rendus d'ambiance."],
+ ["Agence & chantier","8 stages","#fbbf24","Cabinets d'architecture, bureau d'études, chantier d'Agadir City Center et direction régionale de l'Habitat."]];
+
+/* lists */
+$("grid").innerHTML=PJ.map((p,i)=>`<button class="pc rv" data-i="${i}" data-ch="${p.ch}"><div class="im"><img src="img/t_${p.id}.jpg" alt="" loading="lazy">${p.award?`<span class="aw">★ ${esc(p.award)}</span>`:''}</div><div class="t"><span class="num lv">0${i+1} · ${p.ch==0?'2026–2027':p.ch==1?'Individuel':'En groupe'}</span><h3>${esc(p.n)}</h3><p>${esc(p.sub)}</p><div class="meta"><span>${esc(p.ctx)}</span><b>${p.g.length} planches →</b></div></div></button>`).join('');
+$("pf").onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$("pf").children].forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pc').forEach(c=>c.hidden=b.dataset.f!=='a'&&c.dataset.ch!==b.dataset.f)};
+if(fine&&!red)document.querySelectorAll('.pc').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',u*100+'%');c.style.setProperty('--my',v*100+'%');c.style.transform=`rotateX(${(.5-v)*8}deg) rotateY(${(u-.5)*10}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>{c.style.transform=''})});
+$("kh").innerHTML=KH.map(k=>`<div class="glass kc rv" style="--c:${k[2]}"><div class="orb"></div><h3>${esc(k[0])}</h3><small>${esc(k[1])}</small><p>${esc(k[3])}</p></div>`).join('');
+const ptab=t=>{$("plist").innerHTML=(t==='f'?FORM.map(f=>[f[0],f[1],f[2],f[3]]):SAVES.map(s=>[s[0],s[1],s[2]])).map(x=>`<div class="glass pi"><span class="dot"></span><div><time>${esc(x[0])}</time><h4>${esc(x[1])}</h4><p>${esc(x[2])}</p>${x[3]?`<span class="tg">${esc(x[3])}</span>`:''}</div></div>`).join('')};ptab('f');
+$("tabs").onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$("tabs").children].forEach(x=>x.classList.toggle('on',x===b));ptab(b.dataset.t)};
+$("tro").innerHTML=TRO.map(t=>`<div class="glass tc rv${t[2].includes('Finaliste')?' win':''}"><div class="star">★</div><h4>${esc(t[0])}</h4><p>${esc(t[1])}</p><span class="st">${esc(t[2])}</span></div>`).join('');
+
+const strip=new Image();strip.src="strip_n.png";
+const dino=[new Image(),new Image()];dino[0].src="d0n.png";dino[1].src="d1n.png";
+const WW=3390,GND=308,DTOP=195,DW=170,DH=132,FRONT=135,BACK=45;
+function crop(cv,o,pad){const c=cv.getContext('2d'),W=cv.width,H=cv.height;c.fillStyle='#0b1018';c.fillRect(0,0,W,H);
+ const sx=o.x0-pad,sw=o.x1-o.x0+2*pad,sy=GND-o.h-70,sh=o.h+110,k=Math.min(W/sw,H/sh);
+ c.imageSmoothingQuality='high';c.drawImage(strip,sx,sy,sw,sh,(W-sw*k)/2,(H-sh*k)/2,sw*k,sh*k)}
+
+/* game */
+const cv=$("cv"),ctx=cv.getContext('2d'),game=$("game");
+let W=0,H=0,dpr=1,s=1,X=60,v=300,jump=null,buf=false,dead=false,run=!red,auto=true,vis=true,last=0,lap=0,cp=60,lc=-9,toast=null,hi=0,seen=new Set(),hover=-1,tm=0;
+try{hi=+localStorage.getItem('si4hi')||0}catch(e){}
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=game.clientWidth;H=game.clientHeight;cv.width=W*dpr;cv.height=H*dpr;s=H/520}
+new ResizeObserver(size).observe(game);
+const vTop=()=>GND-.8*H/s,dsx=()=>Math.max(24,W*.12)/s;
+function next(){for(let k=Math.floor(X/WW)-1;k<Math.floor(X/WW)+2;k++)for(const o of OB){const a=o.x0+k*WW,b=o.x1+k*WW;if(b>X+BACK)return{a,b,h:o.h,o}}}
+function lift(){if(!jump)return 0;const f=(X-jump.sx)/jump.L;return jump.H*(1-Math.pow(2*f-1,6))}
+function doJump(){if(dead||jump){if(jump)buf=true;return}const n=next(),d=n.a-(X+FRONT);
+ if(d>=-10&&d<=280){const e=24,de=Math.max(d,18),L=de+(n.b-n.a)+(FRONT-BACK)+e,m=Math.min(de,e)/L;jump={sx:X,L,H:Math.min(300,(n.h+22)/(1-Math.pow(1-2*m,6)))}}
+ else jump={sx:X,L:240,H:95}}
+function say(t){toast={t,at:tm}}
+function press(){if(dead){dead=false;X=cp;jump=null;run=true;return}if(!run){run=true;return}if(auto){auto=false;setAuto();say('MODE MANUEL')}doJump()}
+function setAuto(){const b=$("bAuto");b.classList.toggle('on',auto);b.setAttribute('aria-pressed',auto);b.textContent='Pilote auto : '+(auto?'on':'off')}
+function step(dt){
+ X+=v*dt;v=Math.min(420,300+lap*15);
+ if(jump&&X-jump.sx>=jump.L){jump=null;if(buf){buf=false;doJump()}}
+ const n=next();
+ if(auto&&!jump&&n.a-(X+FRONT)<=90)doJump();
+ const L=lift();
+ for(let k=Math.floor(X/WW)-1;k<Math.floor(X/WW)+2;k++)OB.forEach((o,i)=>{const a=o.x0+k*WW,b=o.x1+k*WW;
+  if(X+FRONT>a+8&&X+BACK<b-8&&L<o.h-6){dead=true;run=false;jump=null;try{localStorage.setItem('si4hi',hi)}catch(e){}}
+  const key=k*10+i;if(X+BACK>b&&k>=0&&!seen.has(key)){seen.add(key);cp=b+30;
+   if(o.p>=0){say(STRIP[o.p]+' ✓');const el=LINK[o.p]>=0&&document.querySelector(`.pc[data-i="${LINK[o.p]}"] .lv`);if(el&&!el.dataset.ok){el.dataset.ok=1;el.textContent+=' ✓'}}
+   if(i===5){lc=tm;lap=k+1}}});
+ hi=Math.max(hi,Math.floor(X/10))}
+function txt(t,x,y,px,col,al='center'){ctx.font=`${px}px "Press Start 2P",monospace`;ctx.fillStyle=col;ctx.textAlign=al;ctx.fillText(t,x,y)}
+function draw(){
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#0b1018';ctx.fillRect(0,0,W,H);
+ const cam=X-dsx(),vt=vTop();
+ for(let k=Math.floor(cam/WW);k<=Math.floor((cam+W/s)/WW);k++)ctx.drawImage(strip,(k*WW-cam)*s,-vt*s,WW*s,512*s);
+ const fs=Math.max(8,Math.round(15*s));
+ for(let k=Math.floor(cam/WW);k<=Math.floor((cam+W/s)/WW);k++)OB.forEach((o,i)=>{if(o.p<0)return;const cx=((o.x0+o.x1)/2+k*WW-cam)*s;if(cx<-300||cx>W+300)return;
+  const name=(seen.has(k*10+i)?'✓ ':'')+STRIP[o.p],ws=name.split(' '),mid=Math.ceil(ws.length/2),lines=name.length>16?[ws.slice(0,mid).join(' '),ws.slice(mid).join(' ')]:[name];
+  lines.forEach((l,j)=>txt(l,cx,(GND+46-vt)*s+j*fs*1.7,fs,hover===o.p?'#f472b6':'#9aa6bd'))});
+ const fr=run&&!jump&&!dead?Math.floor(tm/.1)%2:0;ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(dino[fr],dsx()*s,(DTOP-lift()-vt)*s,DW*s,DH*s);ctx.imageSmoothingEnabled=true;
+ const hs=Math.max(9,Math.round(16*s));
+ txt('HI '+String(hi).padStart(5,'0')+'  '+String(Math.floor(X/10)).padStart(5,'0'),W-18,18+hs,hs,'#e6ebf5','right');
+ if(W>560)txt('LEVEL 0'+Math.min(5,Math.max(0,...[...seen].map(k=>OB[k%10].p+1),0))+' · LAP '+(lap+1),18,18+hs,Math.max(8,hs-4),'#8d97ab','left');
+ if(toast&&tm-toast.at<2){txt(toast.t,W/2,24+hs*3.2,Math.max(8,Math.round(13*s)),'#ffffff')}
+ if(tm-lc<3){txt('LEVEL COMPLETED?',W/2,H*.3,Math.max(12,Math.round(26*s)),'#ffffff');if(tm-lc>1.1)txt('NOT SO FAST...',W/2,H*.3+40*s+10,Math.max(9,Math.round(16*s)),'#8d97ab')}
+ if(dead){txt('G A M E   O V E R',W/2,H*.32,Math.max(12,Math.round(26*s)),'#e6ebf5');txt('ESPACE / TOUCHER : REPRENDRE AU DERNIER SAVE',W/2,H*.32+40*s+10,Math.max(7,Math.round(11*s)),'#8d97ab')}
+ else if(!run)txt('ESPACE OU TOUCHER POUR JOUER',W/2,H*.32,Math.max(8,Math.round(14*s)),'#e6ebf5')}
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(vis&&!$("dlg").open){if(run)step(dt);tm+=dt}if(vis)draw();requestAnimationFrame(loop)}
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(game);
+document.addEventListener('visibilitychange',()=>{last=performance.now()});
+function hit(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/s+X-dsx(),y=(e.clientY-r.top)/s+vTop(),m=((x%WW)+WW)%WW;
+ const o=OB.find(o=>o.p>=0&&m>o.x0-20&&m<o.x1+20&&y>GND-o.h-40&&y<GND+90);return o?o.p:-1}
+cv.addEventListener('pointermove',e=>{hover=hit(e);game.style.cursor=hover>=0?'zoom-in':'pointer'});
+cv.addEventListener('pointerdown',e=>{const p=hit(e);if(p>=0&&!dead){LINK[p]>=0?open(LINK[p]):openStrip(p)}else press()});
+addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='ArrowUp')&&vis&&!$("dlg").open&&!/BUTTON|A|INPUT/.test(document.activeElement.tagName)){e.preventDefault();press()}
+ if(e.key==='4'&&!$("dlg").open)say('四 · SÍ · S.I. : SI 4 ARCHITECTURE')});
+$("bJump").onclick=press;
+$("bAuto").onclick=()=>{auto=!auto;setAuto();if(auto&&!run&&!dead)run=true};
+$("bPause").onclick=()=>{if(dead)return;run=!run;$("bPause").textContent=run?'❚❚ Pause':'▶ Reprendre'};
+
+Promise.all([strip,...dino].map(i=>i.decode().catch(()=>{}))).then(()=>{size();requestAnimationFrame(loop)});
+
+
+/* project dialog */
+const dlg=$("dlg"),zoom=$("zoom");let cur=0,gi=0,list=[];
+const src=g=>typeof g[0]==='string'?g[0]:'img/p'+String(g[0]).padStart(2,'0')+'.jpg';
+function open(i){cur=(i+PJ.length)%PJ.length;const p=PJ[cur],cats=[...new Set(p.g.map(g=>g[1]))];
+ $("dLvl").textContent='Projet '+String(cur+1).padStart(2,'0')+' · '+(p.ch===0?'2026–2027':p.ch===1?'Projet individuel':'Projet de groupe');$("dTitle").textContent=p.n;$("dFr").textContent=p.sub;$("dDesc").textContent=p.d;
+ $("dTags").innerHTML=[p.type,p.ctx].map(t=>`<span class="tag">${esc(t).toUpperCase()}</span>`).join('')+(p.award?`<span class="tag inv">${esc(p.award).toUpperCase()}</span>`:'');
+ $("dPts").innerHTML=p.pts.map(t=>`<li>${esc(t)}</li>`).join('');
+ $("dFilt").innerHTML=['all',...cats].map(c=>`<button data-c="${c}">${c=='all'?'Tout':CAT[c]}</button>`).join('');
+ $("dFilt").hidden=cats.length<2;$("dThumbs").hidden=false;setF('all');if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function setF(c){list=PJ[cur].g.filter(g=>c=='all'||g[1]==c);[...$("dFilt").children].forEach(b=>b.classList.toggle('on',b.dataset.c==c));
+ $("dThumbs").innerHTML=list.map((g,k)=>`<button data-k="${k}" aria-label="${esc(g[2])}"><img src="${src(g)}" alt="" loading="lazy"></button>`).join('');
+ $("iPrev").hidden=$("iNext").hidden=list.length<2;show(0)}
+function show(k){gi=(k+list.length)%list.length;const g=list[gi];$("dImg").src=src(g);$("dImg").alt=g[2];
+ $("dCap").textContent=CAT[g[1]]+' · '+g[2];$("dCount").textContent=(gi+1)+' / '+list.length;
+ [...$("dThumbs").children].forEach((b,j)=>b.classList.toggle('on',j==gi))}
+function openStrip(p){const c=document.createElement('canvas');c.width=1600;c.height=900;crop(c,OB.find(o=>o.p===p),220);
+ list=[];$("dImg").src=c.toDataURL('image/jpeg',.9);$("dImg").alt=STRIP[p];$("dCap").textContent='Dessin du parcours';$("dCount").textContent='';
+ $("dFilt").hidden=$("dThumbs").hidden=$("iPrev").hidden=$("iNext").hidden=true;$("dLvl").textContent='PARCOURS DU DINO';
+ $("dTitle").textContent=STRIP[p];$("dFr").textContent='Projet du parcours';$("dDesc").textContent="Ce bâtiment fait partie du parcours du dino. Ses planches ne sont pas encore dans le portfolio en ligne.";
+ $("dTags").innerHTML='';$("dPts").innerHTML='';if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+$("dFilt").onclick=e=>{const b=e.target.closest('button');if(b)setF(b.dataset.c)};
+$("dThumbs").onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)};
+$("iPrev").onclick=()=>show(gi-1);$("iNext").onclick=()=>show(gi+1);
+$("dPrev").onclick=()=>open(cur-1);$("dNext").onclick=()=>open(cur+1);$("dClose").onclick=()=>dlg.close();
+$("dImg").onclick=()=>{$("zImg").src=$("dImg").src;$("zImg").alt=$("dImg").alt;zoom.hidden=false;zoom.scrollTo(0,0);$("zX").focus()};
+$("zX").onclick=()=>{zoom.hidden=true};
+dlg.addEventListener('cancel',e=>{if(!zoom.hidden){e.preventDefault();zoom.hidden=true}});
+dlg.addEventListener('close',()=>{zoom.hidden=true});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(!zoom.hidden||list.length<2)return;if(e.key==='ArrowLeft')show(gi-1);if(e.key==='ArrowRight')show(gi+1)});
+let tx=0;$("dImg").addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$("dImg").addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50&&list.length>1)show(gi+(d<0?1:-1))});
+
+document.querySelectorAll('.pc').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+
+/* copy */
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const s=b.querySelector('span'),o=s.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);s.textContent='Copié ✓'}catch(e){s.textContent=b.dataset.copy}setTimeout(()=>s.textContent=o,1600)});
+/* nav + reveal */
+addEventListener('scroll',()=>$("nav").classList.toggle('sc',scrollY>40),{passive:true});
+const rvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>rvo.observe(el));
+/* rotating word */
+{const W=["ARCHITECTE","CONCEPTRICE","CRÉATIVE","SI 4 ARCHI"],box=$("word"),G="四SIÍ4#/<>_";let k=0;
+ if(!red)setInterval(()=>{k=(k+1)%W.length;const old=box.querySelector('span:not(.old)');old.classList.add('old');setTimeout(()=>old.remove(),650);
+  const sp=document.createElement('span');box.appendChild(sp);const w=W[k];let f=0;
+  const iv=setInterval(()=>{f++;sp.textContent=[...w].map((c,i)=>i<f/2?c:c===' '?' ':G[Math.random()*G.length|0]).join('');if(f/2>=w.length){clearInterval(iv);sp.textContent=w}},35)},2800)}
+/* cursor */
+if(fine&&!red){const c=$("cur");let x=-50,y=-50,tx=-50,ty=-50;
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;c.classList.toggle('hov',!!e.target.closest('a,button,.pc,.game'))});
+ (function mv(){x+=(tx-x)*.2;y+=(ty-y)*.2;c.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(mv)})()}
+
+/* portrait as a fluid cloud of coloured particles + soft photo reveal */
+(function(){
+ const cv=$("pt"),x=cv.getContext('2d'),img=new Image(),wrap=$("pwrap");img.src='img/portrait.jpg';
+ let S=0,dpr=1,P=[],B=null,N=0,mx=-1e4,my=-1e4,act=false,vis=true,lens=0,t0=performance.now();
+ const off=document.createElement('canvas'),ox=off.getContext('2d');
+ const C=[[74,196,214],[139,104,250],[244,114,182]],K=18,cols=[];
+ for(let k=0;k<K;k++){const t=k/(K-1),a=t<.5?C[0]:C[1],b=t<.5?C[1]:C[2],u=t<.5?t*2:(t-.5)*2;cols.push(a.map((v,i)=>Math.round(v+(b[i]-v)*u)))}
+ function build(){dpr=Math.min(2,devicePixelRatio||1);S=cv.clientWidth;if(!S)return;cv.width=cv.height=Math.round(S*dpr);off.width=off.height=cv.width;
+  N=Math.round(Math.min(140,Math.max(80,S/4.4)));const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');g.drawImage(img,0,0,N,N);
+  const d=g.getImageData(0,0,N,N).data,st=S/N;P=[];
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const b=Math.pow((d[(j*N+i)*4])/255,1.2);if(b<.1&&Math.random()>.025)continue;
+   const t=Math.min(1,Math.max(0,i/N*.65+j/N*.35)),hx=(i+.5)*st+(Math.random()-.5)*st*.6,hy=(j+.5)*st+(Math.random()-.5)*st*.6;
+   P.push({hx,hy,x:hx+(Math.random()-.5)*S,y:hy+(Math.random()-.5)*S,vx:0,vy:0,r:st*(.14+.4*Math.max(b,.12)),k:Math.round(t*(K-1)),a:.35+.65*Math.max(b,.15),ph:Math.random()*6.28})}}
+ img.decode().then(()=>{build();new ResizeObserver(build).observe(cv);requestAnimationFrame(loop)}).catch(()=>{});
+ let pmx=0,pmy=0;const pos=e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;act=mx>-60&&my>-60&&mx<S+60&&my<S+60;pmx=mx;pmy=my};
+ addEventListener('pointermove',pos,{passive:true});wrap.addEventListener('pointerdown',pos);wrap.addEventListener('pointerleave',()=>{act=false});
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+ let sx=0,sy=0;
+ function loop(now){requestAnimationFrame(loop);if(!vis||!S)return;const t=(now-t0)/1000;
+  let tx=mx,ty=my;if(!act){tx=S*(.55+.22*Math.sin(t*.4));ty=S*(.45+.16*Math.sin(t*.8))}
+  sx+=(tx-sx)*.12;sy+=(ty-sy)*.12;const R=S*.17,cx=act||!red?sx:-1e4,cy=act||!red?sy:-1e4;
+  lens+=((act?1:0)-lens)*.06;
+  x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,S,S);
+  const paths=cols.map(()=>new Path2D());
+  for(const p of P){const dx=p.x-cx,dy=p.y-cy,d=Math.hypot(dx,dy)||1;
+   if(d<R){const f=(1-d/R)*2.2;p.vx+=dx/d*f;p.vy+=dy/d*f}
+   const w=red?0:Math.sin(t*1.2+p.ph)*.25;
+   p.vx+=(p.hx+w-p.x)*.045;p.vy+=(p.hy+w-p.y)*.045;p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;
+   paths[p.k].moveTo(p.x+p.r,p.y);paths[p.k].arc(p.x,p.y,p.r,0,6.283)}
+  x.globalCompositeOperation='source-over';
+  cols.forEach((c,k)=>{x.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},.9)`;x.fill(paths[k])});
+  x.globalCompositeOperation='source-over';
+  if(lens>.02){ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,off.width,off.height);ox.setTransform(dpr,0,0,dpr,0,0);ox.drawImage(img,0,0,S,S);
+   ox.globalCompositeOperation='destination-in';const g=ox.createRadialGradient(sx,sy,0,sx,sy,R*.95);g.addColorStop(0,`rgba(0,0,0,${lens})`);g.addColorStop(.6,`rgba(0,0,0,${lens*.7})`);g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,S,S);ox.globalCompositeOperation='source-over';
+   x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='lighter';x.drawImage(off,0,0);x.globalCompositeOperation='source-over';}}
+})();
+
+
+/* toolkit: weightless bubbles you can catch and throw */
+(function(){
+ const I=[["AutoCAD",0],["ArchiCAD",0],["Revit",0],["Rhino",0],["Dessin",1],["Modélisation",1],["Rendus",1],["Présentation",1],["Travail en équipe",1],["Arabe",2],["Français",2],["Anglais",2],["Chinois · 四",2]],COL=["45,212,191","139,92,246","244,114,182"];
+ const G=["Logiciel","Savoir-faire","Langue"];$("tkList").innerHTML=I.map(i=>`<li>${G[i[1]]} : ${esc(i[0])}</li>`).join('');
+ const cv=$("balls"),x=cv.getContext('2d');let W=0,H=0,dpr=1,B=[],vis=false,grab=null,mx=0,my=0,lx=0,ly=0,last=0;
+ function wrap(s,r,fs){x.font=`700 ${fs}px Syne,sans-serif`;const w=s.split(' ');if(w.length<2||x.measureText(s).width<r*1.6)return[s];const m=Math.ceil(w.length/2);return[w.slice(0,m).join(' '),w.slice(m).join(' ')]}
+ function size(){dpr=Math.min(2,devicePixelRatio||1);const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const k=W?w/W:1,q=H?h/H:1;W=w;H=h;cv.width=W*dpr;cv.height=H*dpr;
+  const base=Math.min(82,Math.max(40,Math.sqrt(W*H/I.length)*.31));
+  if(!B.length)B=I.map((it,i)=>{const c=i%5,r=Math.floor(i/5);return{n:it[0],c:COL[it[1]],x:W*(.12+.19*c)+(r%2?W*.06:0),y:H*(.2+.3*r),vx:(Math.random()-.5)*50,vy:(Math.random()-.5)*50,f:.88+.24*((i*7)%5)/4}});else B.forEach(b=>{b.x*=k;b.y*=q});
+  B.forEach(b=>{b.r=base*b.f;let fs=Math.round(b.r*.32);x.font=`700 ${fs}px Syne,sans-serif`;b.l=wrap(b.n,b.r,fs);const mw=Math.max(...b.l.map(t=>x.measureText(t).width));b.fs=Math.min(fs,fs*b.r*1.62/mw)})}
+ function step(dt){for(const b of B){if(b===grab){const vx=(mx-b.x)/dt,vy=(my-b.y)/dt;b.vx+=(vx-b.vx)*.4;b.vy+=(vy-b.vy)*.4;b.x=mx;b.y=my}else{const sp=Math.hypot(b.vx,b.vy);const d=sp>46?Math.exp(-dt*.7):1;b.vx*=d;b.vy*=d;if(sp<18){b.vx+=(Math.random()-.5)*8;b.vy+=(Math.random()-.5)*8}b.x+=b.vx*dt;b.y+=b.vy*dt}
+   if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)*.85}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)*.85}if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)*.85}if(b.y>H-b.r){b.y=H-b.r;b.vy=-Math.abs(b.vy)*.85}}
+  for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,o=a.r+b.r-d;if(o>0){const nx=dx/d,ny=dy/d,wa=a===grab?0:b===grab?1:.5;a.x-=nx*o*wa;a.y-=ny*o*wa;b.x+=nx*o*(1-wa);b.y+=ny*o*(1-wa);const v=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(v>0){a.vx-=v*nx*.95;a.vy-=v*ny*.95;b.vx+=v*nx*.95;b.vy+=v*ny*.95}}}}
+ function draw(){x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);for(const b of B){let g=x.createRadialGradient(b.x-b.r*.35,b.y-b.r*.4,b.r*.1,b.x,b.y,b.r);g.addColorStop(0,`rgba(${b.c},.42)`);g.addColorStop(.65,`rgba(${b.c},.14)`);g.addColorStop(1,`rgba(${b.c},.34)`);x.fillStyle='rgba(10,8,20,.55)';x.beginPath();x.arc(b.x,b.y,b.r,0,6.283);x.fill();x.fillStyle=g;x.fill();x.lineWidth=1.2;x.strokeStyle=`rgba(${b.c},${b===grab?1:.65})`;x.stroke();
+   x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.ellipse(b.x-b.r*.42,b.y-b.r*.52,b.r*.17,b.r*.08,-.7,0,6.283);x.fill();
+   x.font=`700 ${b.fs}px Syne,"Noto Sans SC",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#f3f1f8';b.l.forEach((t,i)=>x.fillText(t,b.x,b.y+(i-(b.l.length-1)/2)*b.fs*1.12))}}
+ function loop(t){requestAnimationFrame(loop);if(!vis||!W)return;const dt=Math.min(.033,(t-last)/1000||.016);last=t;if(!red||grab)step(dt);draw()}
+ const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ const hit=(px,py)=>B.find(b=>Math.hypot(b.x-px,b.y-py)<b.r);
+ cv.addEventListener('pointerdown',e=>{[mx,my]=at(e);grab=hit(mx,my)||null;if(grab){cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'}});
+ cv.addEventListener('pointermove',e=>{const p=at(e);if(grab)[mx,my]=p;else cv.style.cursor=hit(...p)?'grab':''});
+ cv.addEventListener('touchstart',e=>{const t=e.touches[0],p=at(t);if(hit(...p))e.preventDefault()},{passive:false});
+ const up=()=>{if(grab){const m=Math.hypot(grab.vx,grab.vy),k=Math.min(1,1500/(m||1));grab.vx*=k;grab.vy*=k}grab=null;cv.style.cursor=''};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ new ResizeObserver(size).observe(cv);new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);document.fonts&&document.fonts.ready.then(size);requestAnimationFrame(loop);
+})();
+
+}
+</script>
+<script>
+/* Compteur de visites : anonyme, sans cookie */
+(()=>{window.goatcounter={path:"/noir/"};const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter="https://si4architecture.goatcounter.com/count";document.body.append(s)})();
+</script>
+</body>
+</html>
