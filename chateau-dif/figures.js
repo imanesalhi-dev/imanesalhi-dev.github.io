@@ -51,4 +51,4 @@ export function people({U,clipH,clipV}){
    const D2=(cam.x-x)**2+(cam.y-y)**2+(cam.z-z)**2;if(D2>1.7e6)continue;let l=D2<1000?0:1;if(l===0&&n[o.c][0]>=CAP[0])l=1;const i=n[o.c][l];if(i>=CAP[l])continue;n[o.c][l]++;const A=CH[o.c].M[l].A,j=i*4;
    A.iP.array.set([x,y,z,r],j);A.iA.array.set([o.q[1],o.q[2],o.rate,o.ph],j);A.iC.array.set([o.pal[0],o.pal[1],o.pal[2],o.pal[3]],j);A.iD.array.set([o.pal[6],o.s,o.tool?1:0,o.pal[4]],j)}
   for(const k in CH)CH[k].M.forEach((m,l)=>{const c=n[k][l];m.o.visible=c>0;m.G.instanceCount=c;if(c)for(const q in m.A){m.A[q].clearUpdateRanges();m.A[q].addUpdateRange(0,c*4);m.A[q].needsUpdate=true}})}
- return{grp,add,tick,L,R,show:b=>on=b,get on(){return on}}}
+ return{grp,add,tick,L,R,pal:a=>a.map(pk),show:b=>on=b,get on(){return on}}}
