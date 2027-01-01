@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Reem Akram, cognac brown</title>
+<meta name="claude:search" content="Interactive interior design portfolio in cognac brown. The cover is white satin with the AR mark embroidered on it, and one thread draws it up to reveal her. Reem Akram sits on a leather sofa in the dark, and a wide soft light travels on the wall with the hand. The view glides to two giant letters that are bookcases, where five real books stand, one for each sector: residential, hospitality, commercial, public and furniture. Each book opens page by page, and a page becomes the interactive room. Every project ends on a board where its real materials fall on a plaster table. About us with a vertical timeline and fabrics for the sofa, a steel chest whose drawers hold the selected works, services on a turning circle, a living room whose furniture lands and can be moved, collaborations with their dates hanging from lamps, and a letter with a wax seal for contact.">
+<meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:title" content="Reem Akram, interior designer"><meta property="og:description" content="Interior design in Jeddah. Lift the cloth, open the books, step inside the rooms."><meta property="og:url" content="https://imanesalhi-dev.github.io/reem-akram/cognac/"><meta property="og:image" content="https://imanesalhi-dev.github.io/reem-akram/cognac/i/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="viewer.css"><link rel="stylesheet" href="site.css">
+<script type="importmap">{"imports":{"three":"./three.min.js"}}</script><style>:root{ --bg:#1a0e08;--ink:#fbeedd;--paper:#eedfca;--pk:#35180b;--a:#e09a4a;--a2:#a5561d;--mid:#98552a;--vk:#4a1d0c;--gt:#4a2413;--a3:#ffbe78 }</style></head><body class="co boot">
+<canvas id="gl" aria-hidden="true"></canvas>
+<header id="hd"><a id="brand" href="#top" aria-label="AR, back to the start">AR</a><nav id="nav" aria-label="Sections"><a href="#about">About us</a><a href="#works">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><div class="rt"><button id="bSnd" aria-pressed="true"><i class="eq"><b></b><b></b><b></b></i><span>Sound</span></button><button id="bMenu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
+<main id="main">
+<section id="top"><div class="pin">
+ <div id="cov"><h1>Reem<br>Akram</h1><p>Interior designer in Jeddah. Homes, cafés, offices, festivals and furniture.</p></div>
+ <div id="sws" role="group" aria-label="Lights"><button id="lR" aria-pressed="true"><i></i>Room light</button><button id="lS" aria-pressed="true"><i></i>Shelf lights</button></div>
+ <button id="lamp" aria-label="Table lamp" hidden></button>
+ <button id="cue"><span>Scroll to the shelves</span><svg viewBox="0 0 60 16" aria-hidden="true"><path d="M1 8h56M50 2l7 6-7 6"/></svg></button>
+ <div id="tags"></div><p id="shT">Five books, five kinds of place</p>
+ <button id="spot" aria-label="Open the book" hidden></button>
+ <div id="near" class="gls" aria-live="polite"><button class="bkx" aria-label="Back to the shelves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p><b></b><span></span></p><button class="go op">Open the book</button><button class="pv" aria-label="Previous book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nx" aria-label="Next book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div></section>
+
+<section id="about"><div class="pin"><div class="abT gls"><h2>About us</h2><p>Reem Akram founded AR Design in Jeddah. She follows each place from the first line on paper to the last visit on site: homes, cafés, offices, festivals and furniture.</p><p class="big"><b>104</b> projects so far</p></div>
+<div id="tlw" class="gls"><ol id="tl"></ol></div>
+<div id="samW" class="fx"><p id="mtP" aria-live="polite">Dress the sofa</p><div id="sam"></div></div></div></section>
+
+<section id="works" class="stg"><div class="pin"><h2 class="wkH fx">Selected works</h2><div id="drw"></div><div id="shts"></div><div id="dtb" class="gls" role="group" aria-label="Drawers"></div></div></section>
+
+<section id="services"><div class="pin"><div id="orb" class="fx" aria-hidden="true"></div><h2 class="svH fx">Services</h2><ol id="sv" class="fx"></ol></div></section>
+
+<section id="room" class="stg"><div class="pin"><div class="hit"></div><div class="rmT gls"><h2>A room lands</h2><p>Every piece is yours to move. Tap the sofa to change its velvet.</p><div class="rmB"><button id="rmA">Let it land again</button></div></div><label class="dayW fx"><span>Day</span><input id="day" type="range" min="0" max="1" step="0.01" value="0" aria-label="From day to evening"><span>Evening</span></label></div></section>
+
+<section id="press" class="stg"><div class="pin"><div id="lamps"></div><h2 class="prH fx">Worked with</h2></div></section>
+
+<section id="contact"><div class="ctT gls"><h2>Write to us</h2><p>Choose, and the letter writes itself.</p><div id="brief"></div></div>
+<div id="sheet"><div class="lh"><b>AR</b><span>Interior Design<br>Jeddah</span></div><p id="mTx"></p><dl id="blk"></dl><div id="stp" aria-hidden="true">AR</div></div>
+<div class="ctB gls"><button class="go" id="send">Seal and copy the letter</button><a class="ln" id="ml">Open in email</a><div class="ways" id="ways"></div><p class="crd">Some 3D furniture by Wayfair, Darmstadt Graphics Group and Eric Chadwick, from the Khronos glTF samples (CC BY 4.0), recoloured.</p></div></section>
+</main>
+<div id="app"></div><div id="bUI"><button class="op"></button><button class="lf" tabindex="-1" aria-hidden="true"></button><div class="bb gls"><button class="pv" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="pgn" aria-live="polite"></span><button class="nx" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="cl">Close the book</button></div></div><div id="case" role="dialog" aria-modal="true" aria-label="Project" hidden><div id="csTop"><button id="dnB">See its materials</button></div><div id="csB"></div><button class="x" aria-label="Close the project"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="nm" aria-hidden="true"></div><div id="load"><div><b>AR</b><i><u id="loadB"></u></i></div></div>
+<script type="module" src="app.js"></script></body></html>
